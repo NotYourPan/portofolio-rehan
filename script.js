@@ -4,7 +4,7 @@
 
 /* ---------- Ubah data kontak di sini ---------- */
 const CONTACTS = [
-  { label: "Email",    value: "nama@email.com",           href: "mailto:nama@email.com", copy: true },
+  { label: "Email",    value: "rayhanadriansyah694@gmail.com", href: "mailto:rayhanadriansyah694@gmail.com", copy: true },
   { label: "GitHub",   value: "github.com/username",      href: "https://github.com/username" },
   { label: "LinkedIn", value: "linkedin.com/in/username", href: "https://www.linkedin.com/in/username" },
 ];
