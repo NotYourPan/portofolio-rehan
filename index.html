@@ -1,230 +1,308 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Muhammad Rayhan Adriansyah — Portofolio</title>
-  <meta name="description" content="Portofolio Muhammad Rayhan Adriansyah, mahasiswa Sistem Komputer Universitas Pamulang Serang. Fokus pada Sistem Informasi Geografis, pengembangan web, dan pemetaan digital." />
-  <meta name="theme-color" content="#F2F4F1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Muhammad Rayhan Adriansyah — GIS, Web &amp; IoT</title>
+  <meta name="description" content="Portofolio Muhammad Rayhan Adriansyah, mahasiswa Sistem Komputer Universitas Pamulang Serang. Sistem Informasi Geografis, pengembangan web, dan IoT berbasis ESP32." />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C10 2 5.5 6.6 5.5 12.4 5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2z' fill='%23E05A1B'/%3E%3Ccircle cx='16' cy='12.5' r='4' fill='%23F2F4F1'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FFB74A' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FFB74A'/%3E%3C/svg%3E" />
 </head>
 <body>
   <a class="skip" href="#tentang">Lewati ke konten</a>
 
-  <!-- Rute pengiriman: indikator posisi scroll -->
-  <nav class="route" aria-hidden="true">
-    <svg class="route__svg" viewBox="0 0 24 100" preserveAspectRatio="none">
-      <line class="route__base" x1="12" y1="0" x2="12" y2="100" />
-      <line class="route__done" x1="12" y1="0" x2="12" y2="100" />
-    </svg>
-    <ol class="route__stops"></ol>
-    <span class="route__marker"></span>
-  </nav>
-  <div class="topbar-progress" aria-hidden="true"><span></span></div>
-
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Kembali ke atas">
-      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2C10 2 5.5 6.6 5.5 12.4 5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2z" fill="currentColor"/><circle cx="16" cy="12.5" r="4" fill="var(--paper)"/></svg>
-      <span>Rayhan Adriansyah</span>
+  <header class="hdr">
+    <a class="hdr__brand" href="#top" aria-label="Ke atas">
+      <span class="hdr__mark" aria-hidden="true"></span>
+      <span>Rayhan</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">
-      <span class="menu-toggle__bars" aria-hidden="true"></span>
-      <span class="sr-only">Buka menu</span>
-    </button>
-    <ul class="nav" id="nav-menu">
-      <li><a href="#tentang">Tentang</a></li>
-      <li><a href="#proyek">Proyek</a></li>
-      <li><a href="#keahlian">Keahlian</a></li>
-      <li><a href="#kontak" class="nav__cta">Hubungi saya</a></li>
-    </ul>
+    <nav class="hdr__nav" id="nav" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="hdr__tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti ke mode terang">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
+        <span class="menu-btn__bars" aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero" data-stop="Mulai">
-      <canvas class="hero__map" aria-hidden="true"></canvas>
-      <div class="hero__pins" aria-hidden="true"></div>
-      <div class="hero__cross" aria-hidden="true">
-        <span class="hero__cross-x"></span><span class="hero__cross-y"></span>
-      </div>
-
-      <div class="hero__inner">
-        <p class="hero__place">Serang, Banten</p>
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__kicker"><span class="live-dot" aria-hidden="true"></span>Mahasiswa Sistem Komputer, Universitas Pamulang Serang</p>
         <h1 class="hero__name">
-          <span class="line"><span>Muhammad</span></span>
-          <span class="line"><span>Rayhan</span></span>
-          <span class="line"><span>Adriansyah</span></span>
+          <span class="ln"><span>Muhammad</span></span>
+          <span class="ln"><span>Rayhan Adriansyah</span></span>
         </h1>
-        <p class="hero__lede">Mahasiswa Sistem Komputer yang membangun peta interaktif dan sistem informasi geografis — supaya orang bisa menemukan layanan di sekitarnya dengan lebih mudah.</p>
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="#proyek">Lihat proyek GeoMap</a>
-          <a class="btn btn--ghost" href="#kontak">Hubungi saya</a>
+        <p class="hero__lede">Saya membangun peta digital, sistem informasi geografis, dan perangkat IoT — dari GeoMap kantor pos sampai sensor hujan berbasis ESP32.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#proyek">Lihat proyek</a>
+          <a class="btn btn--line" href="#kontak">Hubungi saya</a>
         </div>
       </div>
 
-      <div class="hero__readout" aria-live="off">
-        <span class="hero__coord" data-coord>6°07′ LS, 106°09′ BT</span>
-        <span class="hero__hint">Ketuk peta untuk menandai titik</span>
-      </div>
+      <figure class="hero__globe">
+        <canvas class="globe" aria-label="Bola dunia interaktif dengan jalur dari Serang ke kota-kota di Indonesia" role="img"></canvas>
+        <figcaption class="globe__cap">
+          <span class="globe__coord" data-globe-coord>Serang, 6°07′ LS 106°09′ BT</span>
+          <span class="globe__hint">Seret untuk memutar</span>
+        </figcaption>
+      </figure>
     </section>
 
     <!-- TENTANG -->
-    <section class="section about" id="tentang" data-stop="Tentang">
-      <div class="wrap about__grid">
-        <h2 class="h2">Tentang saya</h2>
-        <div class="about__body">
-          <p class="about__lead">Saya Muhammad Rayhan Adriansyah, mahasiswa Universitas Pamulang Serang, Jurusan Sistem Komputer. Fokus saya ada di pengembangan sistem informasi, pemetaan digital, dan pemanfaatan teknologi geospasial.</p>
-          <p>Proyek utama saya adalah <strong>GeoMap Kantor Pos Indonesia</strong>, aplikasi berbasis peta untuk menampilkan lokasi, informasi layanan, dan sebaran kantor pos secara interaktif.</p>
-          <p>Saya tertarik pada Sistem Informasi Geografis (SIG/GIS), pengembangan web, basis data, dan integrasi peta digital. Menurut saya, pemetaan lokasi berbasis SIG adalah cara paling langsung untuk membantu masyarakat menemukan layanan pos terdekat secara online.</p>
+    <section class="sec" id="tentang">
+      <div class="wrap about">
+        <h2 class="h2">Tentang</h2>
+        <div class="about__text">
+          <p class="about__lead">Saya Muhammad Rayhan Adriansyah, mahasiswa Jurusan Sistem Komputer di Universitas Pamulang Serang. Fokus saya pengembangan sistem informasi, pemetaan digital, dan pemanfaatan teknologi geospasial.</p>
+          <p>Saya tertarik pada Sistem Informasi Geografis (SIG/GIS), pengembangan web, basis data, dan integrasi peta digital — terutama untuk membantu masyarakat menemukan layanan di sekitarnya, seperti kantor pos terdekat, dengan lebih mudah.</p>
+          <p>Di luar web, saya juga membuat prototipe IoT dengan ESP32 yang membaca sensor dan mengirim notifikasi langsung ke ponsel.</p>
         </div>
-        <dl class="facts">
-          <div><dt>Kampus</dt><dd>Universitas Pamulang, Kampus Serang</dd></div>
+        <dl class="about__facts">
+          <div><dt>Kampus</dt><dd>Universitas Pamulang, Serang</dd></div>
           <div><dt>Jurusan</dt><dd>Sistem Komputer</dd></div>
-          <div><dt>Fokus</dt><dd>SIG/GIS, web, basis data</dd></div>
-          <div><dt>Proyek utama</dt><dd>GeoMap Kantor Pos Indonesia</dd></div>
+          <div><dt>Minat</dt><dd>SIG/GIS, web, basis data, IoT</dd></div>
+          <div><dt>Domisili</dt><dd>Serang, Banten</dd></div>
         </dl>
       </div>
     </section>
 
     <!-- PROYEK -->
-    <section class="section project" id="proyek" data-stop="Proyek">
+    <section class="sec" id="proyek">
       <div class="wrap">
-        <div class="project__head">
-          <h2 class="h2">GeoMap Kantor Pos Indonesia</h2>
-          <p class="project__summary">Aplikasi pemetaan berbasis web untuk menampilkan lokasi kantor pos di seluruh Indonesia. Pengguna bisa mencari kantor pos terdekat, melihat alamat, dan mengetahui layanan yang tersedia lewat peta interaktif.</p>
-          <dl class="meta">
-            <div><dt>Peran</dt><dd>Pengembang &amp; perancang sistem</dd></div>
-            <div><dt>Status</dt><dd><span class="status-dot"></span>Selesai, terus dikembangkan</dd></div>
-            <div class="meta__wide"><dt>Teknologi</dt>
-              <dd>
-                <ul class="chips">
-                  <li>Leaflet</li><li>Google Maps</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP / Laravel</li><li>MySQL</li>
-                </ul>
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <!-- Demo interaktif -->
-        <div class="demo" aria-label="Demo interaktif GeoMap">
-          <div class="demo__side">
-            <label class="demo__label" for="demo-search">Cari kantor pos</label>
-            <div class="demo__search">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <input id="demo-search" type="search" placeholder="Nama, kota, kecamatan, atau kode pos" autocomplete="off" />
-            </div>
-            <div class="demo__tools">
-              <button class="btn btn--small" type="button" data-locate>Pakai lokasi saya</button>
-              <span class="demo__tip">atau ketuk peta untuk menandai posisi Anda</span>
-            </div>
-            <ul class="demo__list" role="listbox" aria-label="Hasil pencarian"></ul>
-            <p class="demo__empty" hidden>Tidak ada kantor pos yang cocok. Coba nama kota atau kode pos lain.</p>
-          </div>
-
-          <div class="demo__mapwrap">
-            <div class="demo__map" tabindex="-1">
-              <canvas class="demo__canvas" aria-hidden="true"></canvas>
-              <svg class="demo__links" aria-hidden="true"></svg>
-              <div class="demo__pins"></div>
-              <div class="demo__you" hidden aria-hidden="true"></div>
-            </div>
-            <article class="demo__card" hidden aria-live="polite"></article>
-            <p class="demo__note">Data di demo ini adalah contoh ilustratif untuk wilayah Banten.</p>
+        <div class="sec__head">
+          <h2 class="h2">Proyek</h2>
+          <div class="tabs" role="tablist" aria-label="Pilih proyek">
+            <button role="tab" id="tab-geomap" aria-controls="p-geomap" aria-selected="true">GeoMap Kantor Pos</button>
+            <button role="tab" id="tab-jemuran" aria-controls="p-jemuran" aria-selected="false" tabindex="-1">Jemuran ESP32</button>
+            <span class="tabs__ink" aria-hidden="true"></span>
           </div>
         </div>
 
-        <div class="project__grid">
-          <div class="block block--features">
-            <h3 class="h3">Fitur utama</h3>
-            <ul class="ticks">
-              <li>Lokasi kantor pos tampil di peta interaktif.</li>
-              <li>Pencarian berdasarkan nama, kota, kecamatan, atau kode pos.</li>
-              <li>Detail tiap kantor pos: alamat, jam operasional, jenis layanan, dan kontak.</li>
-              <li>Menentukan kantor pos terdekat dari lokasi pengguna.</li>
-              <li>Rute menuju kantor pos lewat Google Maps.</li>
-              <li>Halaman admin untuk mengelola nama, alamat, koordinat, status, dan layanan.</li>
-              <li>Data lokasi tersimpan di basis data sebagai koordinat latitude dan longitude.</li>
-            </ul>
+        <!-- Proyek 1 -->
+        <article class="project" id="p-geomap" role="tabpanel" aria-labelledby="tab-geomap">
+          <header class="project__top">
+            <div>
+              <p class="project__type">Aplikasi web untuk Sistem Informasi Geografis</p>
+              <h3 class="project__title">GeoMap Kantor Pos Indonesia</h3>
+              <p class="project__desc">Aplikasi pemetaan berbasis web yang menampilkan lokasi kantor pos di seluruh Indonesia. Pengguna bisa mencari kantor pos terdekat, melihat alamat, dan mengetahui layanan yang tersedia lewat peta interaktif.</p>
+            </div>
+            <dl class="project__meta">
+              <div><dt>Peran</dt><dd>Pengembang &amp; perancang sistem</dd></div>
+              <div><dt>Status</dt><dd><span class="dot dot--ok"></span>Selesai, terus dikembangkan</dd></div>
+              <div class="span2"><dt>Teknologi</dt><dd><ul class="tags"><li>Leaflet</li><li>Google Maps</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP / Laravel</li><li>MySQL</li></ul></dd></div>
+            </dl>
+          </header>
+
+          <div class="panel demo" aria-label="Demo interaktif GeoMap">
+            <div class="demo__side">
+              <label class="demo__label" for="demo-search">Cari kantor pos</label>
+              <div class="field">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input id="demo-search" type="search" placeholder="Nama, kota, kecamatan, kode pos" autocomplete="off" />
+              </div>
+              <div class="demo__tools">
+                <button class="btn btn--sm" type="button" data-locate>Pakai lokasi saya</button>
+                <span class="muted small">atau ketuk peta untuk menandai posisi</span>
+              </div>
+              <ul class="demo__list" role="listbox" aria-label="Hasil pencarian"></ul>
+              <p class="demo__empty muted small" hidden>Tidak ada kantor pos yang cocok. Coba nama kota atau kode pos lain.</p>
+            </div>
+            <div class="demo__mapwrap">
+              <div class="demo__map">
+                <canvas class="demo__canvas" aria-hidden="true"></canvas>
+                <svg class="demo__links" aria-hidden="true"></svg>
+                <div class="demo__pins"></div>
+                <div class="demo__you" hidden aria-hidden="true"></div>
+              </div>
+              <article class="demo__card" hidden aria-live="polite"></article>
+              <p class="demo__note">Data di demo ini adalah contoh ilustratif untuk wilayah Banten.</p>
+            </div>
           </div>
 
-          <div class="block">
-            <h3 class="h3">Tanggung jawab saya</h3>
-            <ul class="ticks">
-              <li>Merancang struktur aplikasi dan alur penggunaan.</li>
-              <li>Membuat tampilan peta interaktif.</li>
-              <li>Mengintegrasikan data lokasi kantor pos ke dalam peta.</li>
-              <li>Merancang database kantor pos dan layanan.</li>
-              <li>Membuat fitur pencarian dan tampilan detail lokasi.</li>
-              <li>Menguji tampilan serta fungsi pencarian lokasi.</li>
-            </ul>
+          <div class="cols">
+            <section class="col">
+              <h4 class="h4">Fitur utama</h4>
+              <ul class="list">
+                <li>Lokasi kantor pos tampil di peta interaktif.</li>
+                <li>Pencarian berdasarkan nama, kota, kecamatan, atau kode pos.</li>
+                <li>Detail lokasi: alamat, jam operasional, jenis layanan, dan kontak.</li>
+                <li>Menentukan kantor pos terdekat dari lokasi pengguna.</li>
+                <li>Rute menuju kantor pos lewat Google Maps.</li>
+                <li>Halaman admin untuk mengelola nama, alamat, koordinat, status, dan layanan.</li>
+                <li>Data lokasi tersimpan sebagai latitude dan longitude di basis data.</li>
+              </ul>
+            </section>
+            <section class="col">
+              <h4 class="h4">Tanggung jawab saya</h4>
+              <ul class="list">
+                <li>Merancang struktur aplikasi dan alur penggunaan.</li>
+                <li>Membuat tampilan peta interaktif.</li>
+                <li>Mengintegrasikan data lokasi kantor pos ke peta.</li>
+                <li>Merancang database kantor pos dan layanan.</li>
+                <li>Membuat fitur pencarian dan tampilan detail lokasi.</li>
+                <li>Menguji tampilan dan fungsi pencarian lokasi.</li>
+              </ul>
+            </section>
+            <section class="col">
+              <h4 class="h4">Manfaat</h4>
+              <ul class="list">
+                <li>Masyarakat lebih mudah menemukan kantor pos terdekat.</li>
+                <li>Pos Indonesia bisa melihat sebaran kantor pos secara visual.</li>
+                <li>Mendukung digitalisasi layanan pos dan pengelolaan data lokasi.</li>
+              </ul>
+              <h4 class="h4 mt">Hasil</h4>
+              <p class="muted">Aplikasi menampilkan titik kantor pos di peta, memberi informasi singkat tiap lokasi, dan membantu pencarian berdasarkan wilayah atau lokasi terdekat.</p>
+            </section>
+          </div>
+        </article>
+
+        <!-- Proyek 2 -->
+        <article class="project" id="p-jemuran" role="tabpanel" aria-labelledby="tab-jemuran" hidden>
+          <header class="project__top">
+            <div>
+              <p class="project__type">Perangkat IoT dengan ESP32 dan bot Telegram</p>
+              <h3 class="project__title">Jemuran Otomatis Berbasis Sensor Hujan dan ESP32</h3>
+              <p class="project__desc">Sistem pemantau hujan untuk jemuran. ESP32 membaca sensor hujan, menghitung tingkat kebasahan, lalu mengirim peringatan ke Telegram saat hujan mulai turun dan saat reda — jadi jemuran bisa segera diangkat walau sedang tidak di rumah.</p>
+            </div>
+            <dl class="project__meta">
+              <div><dt>Peran</dt><dd>Perancang rangkaian &amp; firmware</dd></div>
+              <div><dt>Status</dt><dd><span class="dot dot--warn"></span>Prototipe, diuji di Wokwi</dd></div>
+              <div class="span2"><dt>Teknologi</dt><dd><ul class="tags"><li>ESP32</li><li>Sensor hujan</li><li>Arduino C++</li><li>UniversalTelegramBot</li><li>ArduinoJson</li><li>Wokwi</li></ul></dd></div>
+            </dl>
+          </header>
+
+          <div class="panel iot" aria-label="Simulasi sensor hujan">
+            <div class="iot__sensor">
+              <canvas class="rain" aria-hidden="true"></canvas>
+              <div class="iot__readouts">
+                <div class="readout"><span class="muted small">Kondisi</span><strong data-r-cond>Cerah / kering</strong></div>
+                <div class="readout"><span class="muted small">Kebasahan</span><strong data-r-wet>0%</strong></div>
+                <div class="readout"><span class="muted small">ADC (GPIO34)</span><strong data-r-adc>4095</strong></div>
+                <div class="readout"><span class="muted small">DO (GPIO27)</span><strong data-r-do>HIGH</strong></div>
+              </div>
+              <label class="slider">
+                <span class="slider__label"><span>Geser untuk mensimulasikan hujan</span><output data-r-out>0%</output></span>
+                <input type="range" min="0" max="100" step="1" value="0" data-wetness aria-label="Tingkat kebasahan sensor dalam persen" />
+                <span class="slider__scale muted small"><span>Kering</span><span>Ambang 50%</span><span>Basah</span></span>
+              </label>
+            </div>
+            <div class="iot__chat">
+              <div class="chat__head">
+                <span class="chat__avatar" aria-hidden="true">☂</span>
+                <div><strong>Bot Sensor Hujan</strong><span class="muted small" data-chat-status>online</span></div>
+              </div>
+              <ol class="chat__log" aria-live="polite"></ol>
+              <div class="chat__cmds">
+                <button class="chip" type="button" data-cmd="/status">/status</button>
+                <button class="chip" type="button" data-cmd="/start">/start</button>
+              </div>
+            </div>
           </div>
 
-          <div class="block">
-            <h3 class="h3">Manfaat</h3>
-            <ul class="ticks">
-              <li>Masyarakat lebih mudah menemukan kantor pos terdekat.</li>
-              <li>Pos Indonesia bisa melihat sebaran kantor pos secara visual.</li>
-              <li>Mendukung digitalisasi layanan pos dan pengelolaan data lokasi.</li>
-              <li>Informasi layanan pos tidak lagi sulit dicari.</li>
-            </ul>
+          <div class="cols cols--media">
+            <figure class="cover">
+              <img src="assets/jemuran-cover.jpg" width="452" height="678" loading="lazy" alt="Ilustrasi proyek: awan hujan terhubung ke ESP32, rumah, sensor hujan, dan jemuran pakaian." />
+            </figure>
+            <section class="col">
+              <h4 class="h4">Cara kerja</h4>
+              <ul class="list">
+                <li>Sensor hujan memberi dua sinyal: digital (DO) ke GPIO27 dan analog (AO) ke GPIO34.</li>
+                <li>Nilai ADC 4095 (kering) sampai 0 (basah) dipetakan menjadi kebasahan 0–100%.</li>
+                <li>DO aktif LOW saat permukaan sensor basah; perubahan status memicu notifikasi.</li>
+                <li>Saat hujan terdeteksi, bot mengirim “Peringatan hujan” beserta intensitas awal. Saat kering lagi, bot mengirim “Hujan reda”.</li>
+                <li>Perintah <code>/status</code> menampilkan kondisi, persentase kebasahan, dan nilai ADC saat ini.</li>
+                <li>Bot hanya melayani chat ID pemilik; pengguna lain ditolak.</li>
+              </ul>
+            </section>
+            <section class="col">
+              <h4 class="h4">Rangkaian</h4>
+              <table class="pins">
+                <thead><tr><th>Sensor</th><th>ESP32</th></tr></thead>
+                <tbody>
+                  <tr><td>VCC</td><td>3V3</td></tr>
+                  <tr><td>GND</td><td>GND</td></tr>
+                  <tr><td>DO</td><td>GPIO27</td></tr>
+                  <tr><td>AO</td><td>GPIO34 (ADC)</td></tr>
+                </tbody>
+              </table>
+              <p class="muted small">Sensor dibuat sebagai custom chip di Wokwi dengan ambang digital 50% kebasahan.</p>
+              <div class="links">
+                <a class="btn btn--sm btn--primary" href="https://wokwi.com/projects/483183841034066945" target="_blank" rel="noopener">Buka simulasi di Wokwi</a>
+                <a class="btn btn--sm" href="https://github.com/NotYourPan/portofolio-rehan/tree/main/proyek/jemuran-otomatis" target="_blank" rel="noopener">Lihat kode</a>
+              </div>
+            </section>
           </div>
-
-          <div class="block block--result">
-            <h3 class="h3">Hasil</h3>
-            <p>Aplikasi menampilkan titik lokasi kantor pos di peta, memberi informasi singkat tiap lokasi, dan membantu pengguna mencari kantor pos berdasarkan wilayah atau lokasi terdekat.</p>
-            <p class="block__aside">Terinspirasi dari kebutuhan digitalisasi layanan pos — seperti platform Geopos yang memetakan titik layanan penyelenggara pos di Indonesia lewat peta interaktif.</p>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- KEAHLIAN -->
-    <section class="section skills" id="keahlian" data-stop="Keahlian">
+    <section class="sec" id="keahlian">
       <div class="wrap">
         <h2 class="h2">Keahlian</h2>
-        <div class="layers">
-          <article class="layer">
-            <h3 class="layer__title">Sistem Informasi Geografis</h3>
-            <p>Pemetaan titik layanan, data koordinat, visualisasi sebaran, dan pencarian lokasi terdekat.</p>
-            <ul class="chips"><li>Leaflet</li><li>Google Maps API</li><li>Geolokasi</li><li>Data spasial</li></ul>
+        <div class="skills">
+          <article class="skill">
+            <h3 class="h4">Sistem Informasi Geografis</h3>
+            <p class="muted">Pemetaan titik layanan, data koordinat, visualisasi sebaran, dan pencarian lokasi terdekat.</p>
+            <ul class="tags"><li>Leaflet</li><li>Google Maps API</li><li>Geolokasi</li><li>Data spasial</li></ul>
           </article>
-          <article class="layer">
-            <h3 class="layer__title">Pengembangan web</h3>
-            <p>Membangun antarmuka yang responsif dan halaman admin untuk mengelola data.</p>
-            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Laravel</li></ul>
+          <article class="skill">
+            <h3 class="h4">Pengembangan web</h3>
+            <p class="muted">Antarmuka responsif dan halaman admin untuk mengelola data.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Laravel</li></ul>
           </article>
-          <article class="layer">
-            <h3 class="layer__title">Basis data</h3>
-            <p>Merancang struktur tabel untuk lokasi, layanan, dan status, termasuk penyimpanan latitude dan longitude.</p>
-            <ul class="chips"><li>MySQL</li><li>Perancangan ERD</li><li>Query lokasi</li></ul>
+          <article class="skill">
+            <h3 class="h4">Basis data</h3>
+            <p class="muted">Struktur tabel untuk lokasi, layanan, dan status, termasuk latitude dan longitude.</p>
+            <ul class="tags"><li>MySQL</li><li>Perancangan ERD</li><li>Query lokasi</li></ul>
           </article>
-          <article class="layer">
-            <h3 class="layer__title">Perancangan sistem</h3>
-            <p>Menyusun alur penggunaan, struktur aplikasi, dan pengujian fungsi dari sisi pengguna.</p>
-            <ul class="chips"><li>Alur pengguna</li><li>Struktur aplikasi</li><li>Pengujian</li></ul>
+          <article class="skill">
+            <h3 class="h4">IoT &amp; mikrokontroler</h3>
+            <p class="muted">Membaca sensor, mengolah sinyal analog/digital, dan mengirim notifikasi lewat Wi-Fi.</p>
+            <ul class="tags"><li>ESP32</li><li>Arduino C++</li><li>Bot Telegram</li><li>Wokwi</li></ul>
           </article>
         </div>
       </div>
     </section>
 
     <!-- KONTAK -->
-    <section class="section contact" id="kontak" data-stop="Kontak">
+    <section class="sec contact" id="kontak">
       <div class="wrap contact__grid">
         <div>
-          <h2 class="h2 contact__title">Mari bekerja sama</h2>
-          <p class="contact__lede">Terbuka untuk magang, proyek pemetaan, dan pengembangan sistem informasi. Kirim pesan dan saya akan membalas secepatnya.</p>
+          <h2 class="contact__title">Ada proyek pemetaan atau IoT? Mari ngobrol.</h2>
+          <p class="muted">Terbuka untuk magang, kolaborasi, dan proyek sistem informasi.</p>
         </div>
         <ul class="contact__list" data-contacts></ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer__row">
+  <footer class="ftr">
+    <div class="wrap ftr__row">
       <span>© <span data-year></span> Muhammad Rayhan Adriansyah</span>
       <a href="#top">Kembali ke atas</a>
     </div>
@@ -232,6 +310,7 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/land-dots.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

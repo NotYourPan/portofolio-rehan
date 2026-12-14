@@ -1,19 +1,18 @@
 # Portofolio — Muhammad Rayhan Adriansyah
 
-Situs portofolio statis (HTML, CSS, JavaScript murni, tanpa build) bertema lembar peta topografi.
+Situs portofolio statis (HTML, CSS, JavaScript murni, tanpa build). Live: https://notyourpan.github.io/portofolio-rehan/
 
 ## Isi
-- **Hero** — peta kontur yang digambar procedural, pin kota-kota di Indonesia, dan pembacaan koordinat yang mengikuti kursor. Klik peta untuk menandai titik.
-- **Tentang** — profil singkat.
-- **Proyek GeoMap Kantor Pos Indonesia** — termasuk demo interaktif: cari kantor pos (nama, kota, kecamatan, kode pos), ketuk peta untuk menandai posisi lalu kantor pos terdekat otomatis dipilih, detail lokasi, dan tautan rute Google Maps. Data demo adalah contoh ilustratif.
-- **Keahlian** dan **Kontak**.
+- **Hero** — bola dunia interaktif (bisa diseret) dengan jalur dari Serang ke kota-kota di Indonesia. Mode gelap (default) dan terang.
+- **Proyek** (tab):
+  - **GeoMap Kantor Pos Indonesia** — demo: cari kantor pos, ketuk peta untuk mencari yang terdekat, detail lokasi, dan rute Google Maps. Data demo adalah contoh.
+  - **Jemuran Otomatis Berbasis Sensor Hujan dan ESP32** — simulasi sensor (penggeser kebasahan) dan percakapan bot Telegram yang mengikuti logika firmware. Kode Wokwi ada di `proyek/jemuran-otomatis/`.
+- **Tentang**, **Keahlian**, **Kontak**.
 
 ## Yang perlu disesuaikan
-Di bagian atas `script.js`:
-- `CONTACTS` — ganti email, GitHub, LinkedIn dengan yang asli.
-- `OFFICES` — data contoh kantor pos untuk demo.
+- `script.js` → `CONTACTS`: ganti email, GitHub, LinkedIn.
+- `index.html`: status, peran, dan teknologi tiap proyek.
 
-Di `index.html` bagian Proyek: **Status** dan daftar **Teknologi** (sesuaikan dengan yang benar-benar dipakai).
-
-## Menjalankan
-Buka `index.html` langsung di browser, atau deploy ke GitHub Pages: *Settings → Pages → Deploy from branch → main / root*.
+## Struktur
+- `assets/land-dots.js` — titik daratan untuk globe (dari Natural Earth via world-atlas).
+- `assets/jemuran-cover.jpg` — gambar sampul proyek jemuran.

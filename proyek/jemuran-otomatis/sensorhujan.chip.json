@@ -1,0 +1,20 @@
+{
+  "name": "sensorhujan",
+  "author": "Rinka",
+  "pins": [
+    "VCC",
+    "GND",
+    "DO",
+    "AO"
+  ],
+  "controls": [
+    {
+      "id": "wetness",
+      "label": "Rain / Wetness (%)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ]
+}
